@@ -1,5 +1,5 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ตีขึ้นหลังเลข 2 | คอร์ดแรก เพลงแรก</title>
+<title>หยุดตัวสาม | คอร์ดแรก เพลงแรก</title>
 <style>
 :root{color-scheme:light;color:#21392d;background:#f8f2e6;font:16px/1.6 "Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif;--ink:#233b2f;--green:#284a3b;--cream:#fffaf0;--orange:#98431f}
 *{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:clamp(20px,5vw,52px) 20px 40px}header{border-top:4px solid var(--ink);padding-top:13px}.brand{font-weight:700;color:#3e5848}
@@ -11,7 +11,7 @@ h1{font-size:clamp(29px,6vw,53px);line-height:1.2;margin:12px 0 8px;color:#81391
 h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0}.check{margin:0;color:#813919}
 </style></head><body>
 <main>
-<header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>ตีขึ้นหลังเลข 2</h1><p class="goal">เพิ่มเสียงตีขึ้นหนึ่งครั้ง แล้วกลับมาตีลงตรงเลข 3 ให้ทัน</p></header>
+<header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>หยุดตัวสาม</h1><p class="goal">นับ 3 ตามเดิม เว้นตีลง แล้วปล่อยให้เสียงคอร์ดค้าง</p></header>
 <section class="panel" aria-label="เครื่องฝึกจังหวะ">
 <div class="top"><span id="status" role="status">พร้อมฝึก</span><b>คอร์ดละ 1 ห้อง</b></div>
 <div class="chord-status" aria-label="คอร์ดปัจจุบันและคอร์ดถัดไป">
@@ -29,12 +29,12 @@ h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0
 <p class="legend">↓ ตีลง　↑ ตีขึ้น　· ขยับมือผ่านโดยไม่แตะสาย</p>
 <p id="error" class="error" role="alert"></p>
 </section>
-<section class="notes"><h2>วิธีฝึก</h2><ol><li>ฟังเสียงนำ 4 จังหวะ แล้วเริ่มคอร์ด G ตรงเลข 1</li><li>ใช้จังหวะในตารางกับ G → Em → C → D เปลี่ยนคอร์ดตรงเลข 1 ทุกห้อง</li><li>ดูช่องคอร์ดถัดไปเพื่อเตรียมมือ พอเล่น D ครบห้องให้วนกลับ G</li></ol><p class="check"><strong>เช็กท้ายหน้า</strong> เสียงตีขึ้นดังครั้งเดียวหลังเลข 2 และกลับมาตีลงตรงเลข 3 ได้ทุกรอบ</p></section>
+<section class="notes"><h2>วิธีฝึก</h2><ol><li>ฟังเสียงนำ 4 จังหวะ แล้วเริ่มคอร์ด G ตรงเลข 1</li><li>ใช้จังหวะในตารางกับ G → Em → C → D เปลี่ยนคอร์ดตรงเลข 1 ทุกห้อง</li><li>ตรงเลข 3 ให้ขยับมือผ่านโดยไม่แตะสาย แล้วตีขึ้นตรง “และ” หลังเลข 3 หลังเลข 4 ยกมือผ่านเพื่อวนไปเลข 1</li><li>ดูช่องคอร์ดถัดไปเพื่อเตรียมมือ พอเล่น D ครบห้องให้วนกลับ G</li></ol><p class="check"><strong>เช็กท้ายหน้า</strong> ยังนับเลข 3 ได้ตรงจังหวะ คอร์ดดังต่อ และตีขึ้นทันคำว่า “และ” ถัดมา</p></section>
 </main>
 <script>
 "use strict";
-const pattern = "D-DUD-D-";
-const highlights = [3];
+const pattern = "D-DU-UD-";
+const highlights = [4, 5];
 const count = ["1","และ","2","และ","3","และ","4","และ"];
 const symbol = {D:"↓",U:"↑","-":"·"};
 const instruction = {D:"ตีลง",U:"ตีขึ้น","-":"ผ่านสาย"};
