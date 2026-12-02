@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b24">
+<meta name="description" content="แบบฝึกวนคอร์ด G Em C D พร้อมเสียงนับจังหวะ สำหรับหนังสือคอร์ดแรก เพลงแรก">
+<title>ฝึกวน 4 คอร์ด | คอร์ดแรก เพลงแรก</title>
+<style>
+  :root { color-scheme: light; font: 100%/1.6 "Thonburi", "Noto Sans Thai", system-ui, sans-serif; color: #142b24; background: #f4f7f1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 880px; margin: auto; padding: 24px 20px 42px; }
+  .brand { font-size: .9rem; font-weight: 700; color: #38564b; }
+  h1 { margin: 4px 0 2px; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; }
+  p { margin: 0; }
+  header > p { margin-top: 10px; }
+  .transport { margin: 24px 0 14px; background: #142b24; color: white; border-radius: 24px; padding: clamp(18px, 4vw, 30px); }
+  .readout, .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .readout { font-weight: 700; }
+  #next { color: #d4e8db; }
+  .beats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 18px; }
+  .beat { text-align: center; border-radius: 12px; padding: 6px; background: #2a473b; color: #f8fcf8; font-size: clamp(1.45rem, 4vw, 2.3rem); font-weight: 750; }
+  .beat.on { background: #dbf180; color: #142b24; }
+  button, select { font: inherit; min-height: 46px; border-radius: 10px; }
+  button { background: #dbf180; color: #142b24; border: 0; padding: 0 18px; font-weight: 750; cursor: pointer; }
+  button:disabled { opacity: .65; }
+  select { color: #142b24; background: #fff; padding: 0 8px; border: 1px solid #a3b3a8; }
+  .options { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  label { display: inline-flex; align-items: center; gap: 6px; }
+  input { width: 20px; height: 20px; accent-color: #dbf180; }
+  :focus-visible { outline: 3px solid #dc7651; outline-offset: 3px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .card { background: #fff; border: 2px solid #dce6db; border-radius: 16px; padding: 10px clamp(8px, 2vw, 16px) 13px; text-align: center; }
+  .card.active { background: #ebf6cf; border-color: #4d722c; }
+  .card h2 { font-size: 1.7rem; margin: 0; }
+  .strings { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 3px auto 0; max-width: 142px; }
+  .string { display: grid; grid-template-rows: 22px repeat(3, 23px); text-align: center; }
+  .marker { font-weight: 750; line-height: 22px; }
+  .fret { position: relative; display: grid; place-items: center; border-bottom: 1px solid #8a9a8e; }
+  .fret::before { content: ""; position: absolute; inset: 0 50% 0 auto; border-left: 1px solid #8a9a8e; }
+  .fret:nth-child(2) { border-top: 2px solid #142b24; }
+  .finger { position: relative; width: 20px; height: 20px; border-radius: 50%; background: #246047; color: white; font: 700 .78rem/20px system-ui; }
+  .start-string { font-size: .875rem; margin-top: 7px; color: #38564b; }
+  .legend { margin-top: 12px; font-size: .875rem; color: #38564b; }
+  .tips { margin: 22px 0 0; padding-left: 1.45rem; }
+  .tips li { padding-left: 3px; margin-top: 6px; }
+  #error { margin-top: 8px; color: #ffd1c1; }
+  #error:empty { display: none; }
+  @media (max-width: 580px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">คอร์ดแรก เพลงแรก</div>
+    <h1>ฝึกวน 4 คอร์ด</h1>
+    <p>เล่น G → Em → C → D คอร์ดละ 1 ห้อง แล้ววนกลับ G</p>
+  </header>
+  <section class="transport" aria-label="เครื่องช่วยนับจังหวะ">
+    <div class="readout"><span id="status" role="status">พร้อมฝึก</span><span id="next">คอร์ดแรก G</span></div>
+    <div class="beats" aria-label="จังหวะ 1 ถึง 4">
+      <div class="beat">1</div><div class="beat">2</div><div class="beat">3</div><div class="beat">4</div>
+    </div>
+    <div class="actions">
+      <button id="play" type="button">เริ่มฝึก</button>
+      <div class="options">
+        <label for="tempo">ความเร็ว <select id="tempo"><option value="50">50 BPM</option><option value="60" selected>60 BPM</option><option value="70">70 BPM</option><option value="80">80 BPM</option><option value="90">90 BPM</option></select></label>
+        <label for="click"><input id="click" type="checkbox" checked> เสียงคลิก</label>
+      </div>
+    </div>
+    <p id="error" role="alert"></p>
+  </section>
+  <section class="cards" id="cards" aria-label="ผังจับคอร์ด"></section>
+  <p class="legend">ดูจากสาย 6 ไปสาย 1 · ○ สายเปิด · × ข้ามสาย · ตัวเลขในวงกลมคือหมายเลขนิ้ว</p>
+  <ol class="tips">
+    <li>ฟังนับนำ 1 ห้อง แล้วเริ่มดีด G ตรงเลข 1</li>
+    <li>รอบแรกดีดลงแค่เลข 1 ของแต่ละห้อง พอเปลี่ยนคอร์ดทันแล้วค่อยดีดลงครบ 4 ครั้ง</li>
+  </ol>
+</main>
+<script>
+  const chords = [
+    { name: "G", start: 6, strings: [[3, 2], [2, 1], 0, 0, 0, [3, 3]] },
+    { name: "Em", start: 6, strings: [0, [2, 2], [2, 3], 0, 0, 0] },
+    { name: "C", start: 5, strings: [-1, [3, 3], [2, 2], 0, [1, 1], 0] },
+    { name: "D", start: 4, strings: [-1, -1, 0, [2, 1], [3, 3], [2, 2]] }
+  ];
+  const cards = document.querySelector("#cards");
+  cards.innerHTML = chords.map(({ name, start, strings }) => {
+    const description = strings.map((position, index) => {
+      const action = Array.isArray(position) ? `ช่อง ${position[0]} นิ้ว ${position[1]}` : position === 0 ? "สายเปิด" : "ข้าม";
+      return `สาย ${6 - index} ${action}`;
+    }).join(", ");
+    const diagram = strings.map(position => {
+      const marker = position === 0 ? "○" : position === -1 ? "×" : "";
+      const frets = [1, 2, 3].map(fret =>
+        `<span class="fret">${position[0] === fret ? `<span class="finger">${position[1]}</span>` : ""}</span>`
+      ).join("");
+      return `<div class="string"><span class="marker">${marker}</span>${frets}</div>`;
+    }).join("");
+    return `<article class="card"><h2>${name}</h2><div class="strings" role="img" aria-label="${description}">${diagram}</div><div class="start-string">เริ่มสาย ${start}</div></article>`;
+  }).join("");
+
+  const play = document.querySelector("#play");
+  const tempo = document.querySelector("#tempo");
+  const click = document.querySelector("#click");
+  const status = document.querySelector("#status");
+  const next = document.querySelector("#next");
+  const error = document.querySelector("#error");
+  const beatBoxes = [...document.querySelectorAll(".beat")];
+  const chordCards = [...document.querySelectorAll(".card")];
+
+  let context, master, timer, nextBeatAt, beatNumber, running = false;
+  const pending = new Set();
+
+  function updateDisplay(beat = -1, chord = -1, countIn = false) {
+    beatBoxes.forEach((box, index) => box.classList.toggle("on", index === beat));
+    chordCards.forEach((card, index) => card.classList.toggle("active", index === chord));
+    const current = countIn ? "นับนำ 1 ห้อง" : chord >= 0 ? `กำลังเล่น ${chords[chord].name}` : "พร้อมฝึก";
+    if (status.textContent !== current) status.textContent = current;
+    next.textContent = chord >= 0 ? `คอร์ดถัดไป ${chords[(chord + 1) % chords.length].name}` : "คอร์ดแรก G";
+  }
+
+  function schedule() {
+    if (nextBeatAt < context.currentTime - 0.12) {
+      stop();
+      return;
+    }
+    while (nextBeatAt < context.currentTime + 0.10) {
+      const beat = beatNumber % 4;
+      const countIn = beatNumber < 4;
+      const chord = countIn ? -1 : (Math.floor(beatNumber / 4) - 1) % chords.length;
+      const tick = context.createOscillator();
+      const envelope = context.createGain();
+      tick.frequency.value = beat === 0 ? 1100 : 750;
+      envelope.gain.setValueAtTime(0.16, nextBeatAt);
+      envelope.gain.exponentialRampToValueAtTime(0.001, nextBeatAt + 0.055);
+      tick.connect(envelope).connect(master);
+      tick.start(nextBeatAt);
+      tick.stop(nextBeatAt + 0.06);
+      const displayTimer = setTimeout(() => {
+        pending.delete(displayTimer);
+        updateDisplay(beat, chord, countIn);
+      }, Math.max(0, (nextBeatAt - context.currentTime) * 1000));
+      pending.add(displayTimer);
+      nextBeatAt += 60 / Number(tempo.value);
+      beatNumber++;
+    }
+  }
+
+  function stop() {
+    running = false;
+    clearInterval(timer);
+    pending.forEach(clearTimeout);
+    pending.clear();
+    if (master) master.disconnect();
+    play.textContent = "เริ่มฝึก";
+    updateDisplay();
+  }
+
+  play.addEventListener("click", async () => {
+    if (running) {
+      stop();
+      return;
+    }
+    play.disabled = true;
+    error.textContent = "";
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      context ||= new Audio();
+      await context.resume();
+      if (document.hidden) return;
+      master = context.createGain();
+      master.gain.value = Number(click.checked);
+      master.connect(context.destination);
+      beatNumber = 0;
+      nextBeatAt = context.currentTime + 0.10;
+      running = true;
+      play.textContent = "หยุดฝึก";
+      schedule();
+      timer = setInterval(schedule, 25);
+    } catch {
+      stop();
+      error.textContent = "เริ่มเสียงไม่ได้ ลองเปิดหน้านี้ใน Safari หรือ Chrome แล้วกดเริ่มอีกครั้ง";
+    } finally {
+      play.disabled = false;
+    }
+  });
+  click.addEventListener("change", () => {
+    if (running) master.gain.value = Number(click.checked);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && running) stop();
+  });
+</script>
+</body>
+</html>
