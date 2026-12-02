@@ -11,7 +11,7 @@ h1{font-size:clamp(29px,6vw,53px);line-height:1.2;margin:12px 0 8px;color:#81391
 h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0}.check{margin:0;color:#813919}
 .refs{font-size:.82rem;color:#4d6153}.refs a{color:#2a5946;text-underline-offset:2px}</style></head><body>
 <main>
-<header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>จังหวะที่ 3 · ดิสโก้</h1><p class="goal">ตีสายปิดให้ดัง “แชบ” ที่จังหวะ 2 และ 4 แล้วปัดขึ้นตรง “และ”</p></header>
+<header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>จังหวะที่ 3 · ดิสโก้</h1><p class="goal">ตีครบทุกช่อง ให้ดัง “แชบ” เฉพาะจังหวะ 2 และ 4</p></header>
 <section class="panel" aria-label="เครื่องฝึกจังหวะ">
 <div class="top"><span id="status" role="status">พร้อมฝึก</span><b>คอร์ดละ 1 ห้อง</b></div>
 <div class="chord-status" aria-label="คอร์ดปัจจุบันและคอร์ดถัดไป">
@@ -27,15 +27,15 @@ h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0
 <label><input id="drums" type="checkbox" checked> กลองประกอบ</label>
 <label><input id="repeat" type="checkbox" checked> วนต่อเนื่อง</label>
 </div>
-<p class="legend">○ มือผ่านโดยไม่แตะสาย　× ตีลงสายปิด　↑ ตีขึ้นให้คอร์ดดัง</p>
+<p class="legend">↓ ตีลงให้คอร์ดดัง　× ตีลงสายปิด　↑ ปัดขึ้นให้คอร์ดดัง</p>
 <p id="error" class="error" role="alert"></p>
 </section>
-<section class="notes"><h2>วิธีฝึก</h2><ol><li>ฟังเสียงนำ 4 จังหวะ แล้วเริ่มคอร์ด G ตรงเลข 1</li><li>ใช้จังหวะในตารางกับ G → Em → C → D นับ 1–4 ครบหนึ่งห้อง แล้วเปลี่ยนคอร์ดตรงเลข 1 ของห้องใหม่</li><li>แตะสายบางให้พร้อมก่อนปัดลงที่จังหวะ 2 และ 4 ให้ดัง “แชบ” แล้วรีบยกสันมือเพื่อปัดขึ้นตรง “และ”</li><li>ยกสันมือแล้วปัดขึ้นให้คอร์ดดังตรง “และ” ทุกครั้ง ส่วนจังหวะ 1 และ 3 ให้มือผ่านโดยไม่แตะสาย</li><li>ดูช่องคอร์ดถัดไปเพื่อเตรียมมือ พอเล่น D ครบห้องให้วนกลับ G</li></ol><p class="check"><strong>เช็กท้ายหน้า</strong> จังหวะ 2 และ 4 ดัง “แชบ” สั้น ๆ พอถึง “และ” เสียงคอร์ดกลับมาชัด</p></section>
+<section class="notes"><h2>วิธีฝึก</h2><ol><li>ฟังเสียงนำ 4 จังหวะ แล้วเริ่มคอร์ด G ตรงเลข 1</li><li>ใช้จังหวะในตารางกับ G → Em → C → D นับ 1–4 ครบหนึ่งห้อง แล้วเปลี่ยนคอร์ดตรงเลข 1 ของห้องใหม่</li><li>แตะสายบางให้พร้อมก่อนปัดลงที่จังหวะ 2 และ 4 ให้ดัง “แชบ” แล้วรีบยกสันมือเพื่อปัดขึ้นตรง “และ”</li><li>ตีลงให้คอร์ดดังที่จังหวะ 1 และ 3 แล้วปัดขึ้นให้คอร์ดดังตรง “และ” ทุกครั้ง หนึ่งห้องมีเสียงจากมือกีตาร์ครบ 8 ครั้ง</li><li>ดูช่องคอร์ดถัดไปเพื่อเตรียมมือ พอเล่น D ครบห้องให้วนกลับ G</li></ol><p class="check"><strong>เช็กท้ายหน้า</strong> มีเสียงครบ 8 ครั้งต่อห้อง โดยได้เสียง “แชบ” สั้น ๆ เฉพาะจังหวะ 2 และ 4</p></section>
 <p class="refs">อ้างอิงแนวทางจาก <a href="https://www.copydrum.com/en/free-lessons/how-to-play-the-disco-beat">COPYDRUM</a> และ <a href="https://acousticguitar.com/the-basics-how-to-silence-your-strings-for-musical-effect/">Acoustic Guitar</a></p>
 </main>
 <script>
 "use strict";
-const pattern = "-UXU-UXU";
+const pattern = "DUXUDUXU";
 const highlights = [2, 6];
 const count = ["1","และ","2","และ","3","และ","4","และ"];
 const symbol = {D:"↓",U:"↑","-":"○",X:"×"};
