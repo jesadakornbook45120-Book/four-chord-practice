@@ -11,7 +11,7 @@ h1{font-size:clamp(29px,6vw,53px);line-height:1.2;margin:12px 0 8px;color:#81391
 h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0}.check{margin:0;color:#813919}
 .refs{font-size:.82rem;color:#4d6153}.refs a{color:#2a5946;text-underline-offset:2px}</style></head><body>
 <main>
-<header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>จังหวะที่ 3 · ดิสโก้</h1><p class="goal">ฟังกระเดื่องตรงเลข แล้วปัดขึ้นตรง “และ” ทุกครั้ง</p></header>
+<header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>จังหวะที่ 3 · ดิสโก้</h1><p class="goal">ตีสายปิดให้ดัง “แชบ” ที่เลข 2 และ 4 แล้วปัดขึ้นตรง “และ”</p></header>
 <section class="panel" aria-label="เครื่องฝึกจังหวะ">
 <div class="top"><span id="status" role="status">พร้อมฝึก</span><b>คอร์ดละ 1 ห้อง</b></div>
 <div class="chord-status" aria-label="คอร์ดปัจจุบันและคอร์ดถัดไป">
@@ -23,26 +23,28 @@ h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0
 <div class="actions">
 <button id="play" type="button">เริ่มฝึก</button>
 <label>ความเร็ว <select id="tempo"><option value="45">45 BPM</option><option value="50">50 BPM</option><option value="60">60 BPM</option><option value="72" selected>72 BPM</option><option value="84">84 BPM</option><option value="90">90 BPM</option><option value="100">100 BPM</option><option value="112">112 BPM</option></select></label>
-<label><input id="guide" type="checkbox" checked> เสียงตัวอย่างคอร์ด</label>
+<label><input id="guide" type="checkbox" checked> เสียงตัวอย่างกีตาร์</label>
+<label><input id="drums" type="checkbox" checked> กลองประกอบ</label>
 <label><input id="repeat" type="checkbox" checked> วนต่อเนื่อง</label>
 </div>
-<p class="legend">กระเดื่องตรงเลข　· มือผ่านสาย　↑ ปัดขึ้นตรง “และ”</p>
+<p class="legend">· มือผ่านสาย　× ตีลงสายปิด　↑ ตีขึ้นให้คอร์ดดัง</p>
 <p id="error" class="error" role="alert"></p>
 </section>
-<section class="notes"><h2>วิธีฝึก</h2><ol><li>ฟังเสียงนำ 4 จังหวะ แล้วเริ่มคอร์ด G ตรงเลข 1</li><li>ใช้จังหวะในตารางกับ G → Em → C → D เปลี่ยนคอร์ดตรงเลข 1 ทุกห้อง</li><li>ฟังเสียงกระเดื่องในทุกเลข มือขวาลงผ่านสาย แล้วปัดขึ้นสั้น ๆ ตรง “และ” ครบ 4 ครั้งต่อห้อง</li><li>ดูช่องคอร์ดถัดไปเพื่อเตรียมมือ พอเล่น D ครบห้องให้วนกลับ G</li></ol><p class="check"><strong>เช็กท้ายหน้า</strong> ได้เสียงกีตาร์ 4 ครั้งต่อห้อง ทุกครั้งดังตรง “และ” ระหว่างเสียงกระเดื่อง</p></section>
-<p class="refs">อ้างอิงแนวทางจาก <a href="https://www.copydrum.com/en/free-lessons/how-to-play-the-disco-beat">COPYDRUM</a> และ <a href="https://www.fender.com/play/courses/electric-guitar-song-le-freak/lessons/le-freak-nile-commentary">Fender Play</a></p>
+<section class="notes"><h2>วิธีฝึก</h2><ol><li>ฟังเสียงนำ 4 จังหวะ แล้วเริ่มคอร์ด G ตรงเลข 1</li><li>ใช้จังหวะในตารางกับ G → Em → C → D เปลี่ยนคอร์ดตรงเลข 1 ทุกห้อง</li><li>แตะสายบางด้วยสันมือขวาใกล้สะพานสาย แล้วปัดลงให้ดัง “แชบ” ที่ 2 กับ 4</li><li>ยกสันมือแล้วปัดขึ้นให้คอร์ดดังตรง “และ” ทุกครั้ง ส่วนเลข 1 กับ 3 ให้มือผ่านโดยไม่แตะสาย</li><li>ดูช่องคอร์ดถัดไปเพื่อเตรียมมือ พอเล่น D ครบห้องให้วนกลับ G</li></ol><p class="check"><strong>เช็กท้ายหน้า</strong> เลข 2 และ 4 ดัง “แชบ” สั้น ๆ พอถึง “และ” เสียงคอร์ดกลับมาชัด</p></section>
+<p class="refs">อ้างอิงแนวทางจาก <a href="https://www.copydrum.com/en/free-lessons/how-to-play-the-disco-beat">COPYDRUM</a> และ <a href="https://acousticguitar.com/the-basics-how-to-silence-your-strings-for-musical-effect/">Acoustic Guitar</a></p>
 </main>
 <script>
 "use strict";
-const pattern = "-U-U-U-U";
-const highlights = [1, 3, 5, 7];
+const pattern = "-UXU-UXU";
+const highlights = [2, 6];
 const count = ["1","และ","2","และ","3","และ","4","และ"];
-const symbol = {D:"↓",U:"↑","-":"·"};
-const instruction = {D:"ตีลง",U:"ตีขึ้น","-":"ผ่านสาย"};
+const symbol = {D:"↓",U:"↑","-":"·",X:"×"};
+const instruction = {D:"ตีลง",U:"ตีขึ้น","-":"ผ่านสาย",X:"ตีลงสายปิด"};
 const grid = document.querySelector("#grid");
 const play = document.querySelector("#play");
 const tempo = document.querySelector("#tempo");
 const guide = document.querySelector("#guide");
+const drums = document.querySelector("#drums");
 const status = document.querySelector("#status");
 const error = document.querySelector("#error");
 const repeat = document.querySelector("#repeat");
@@ -126,16 +128,23 @@ function schedule(active,index,at) {
     if(slot%2===0) tone(active,at,slot===0?1220:780,0.13,0.052,"sine");
     return;
   }
-  if(slot%2===0) {
-    kick(active,at);
-    if(slot===2 || slot===6) percussion(active,at,1000,0.09,0.10);
-  } else {
-    percussion(active,at,5900,0.067,0.14);
+  if(drums.checked) {
+    if(slot%2===0) {
+      kick(active,at);
+      if(slot===2 || slot===6) percussion(active,at,1000,0.09,0.10);
+    } else {
+      percussion(active,at,5900,0.067,0.14);
+    }
   }
-  if(!guide.checked || pattern[slot]==="-") return;
+  const stroke=pattern[slot];
+  if(!guide.checked || stroke==="-") return;
+  if(stroke==="X") {
+    percussion(active,at,2150,0.19,0.062);
+    return;
+  }
   const measure = Math.floor((index-countIn)/stepsPerMeasure);
   const pitches = progression[measure%progression.length].notes;
-  const notes=pattern[slot]==="D"?pitches:pitches.slice(-3).reverse();
+  const notes=stroke==="D"?pitches:pitches.slice(-3).reverse();
   notes.forEach((frequency,offset)=>tone(active,at+offset*.009,frequency,0.038,Math.min(0.24,active.stepTime*0.86), "triangle"));
 }
 function scheduleAhead(active) {
