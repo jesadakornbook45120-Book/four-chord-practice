@@ -26,17 +26,17 @@ h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0
 <label><input id="guide" type="checkbox" checked> เสียงตัวอย่างคอร์ด</label>
 <label><input id="repeat" type="checkbox" checked> วนต่อเนื่อง</label>
 </div>
-<p class="legend">↓ ตีลง　↑ ตีขึ้น　· ขยับมือผ่านโดยไม่แตะสาย</p>
+<p class="legend">↓ ตีลง　↑ ตีขึ้น　○ ขยับมือผ่านโดยไม่แตะสาย</p>
 <p id="error" class="error" role="alert"></p>
 </section>
-<section class="notes"><h2>วิธีฝึก</h2><ol><li>ฟังเสียงนำ 4 จังหวะ แล้วเริ่มคอร์ด G ตรงเลข 1</li><li>ใช้จังหวะในตารางกับ G → Em → C → D เปลี่ยนคอร์ดตรงเลข 1 ทุกห้อง</li><li>ตรงเลข 3 ให้ขยับมือผ่านโดยไม่แตะสาย แล้วตีขึ้นตรง “และ” หลังเลข 3 หลังเลข 4 ยกมือผ่านเพื่อวนไปเลข 1</li><li>ดูช่องคอร์ดถัดไปเพื่อเตรียมมือ พอเล่น D ครบห้องให้วนกลับ G</li></ol><p class="check"><strong>เช็กท้ายหน้า</strong> ยังนับเลข 3 ได้ตรงจังหวะ คอร์ดดังต่อ และตีขึ้นทันคำว่า “และ” ถัดมา</p></section>
+<section class="notes"><h2>วิธีฝึก</h2><ol><li>ฟังเสียงนำ 4 จังหวะ แล้วเริ่มคอร์ด G ตรงเลข 1</li><li>ใช้จังหวะในตารางกับ G → Em → C → D นับ 1–4 ครบหนึ่งห้อง แล้วเปลี่ยนคอร์ดตรงเลข 1 ของห้องใหม่</li><li>ตรงเลข 3 ให้ขยับมือผ่านโดยไม่แตะสาย แล้วตีขึ้นตรง “และ” หลังเลข 3 หลังเลข 4 ยกมือผ่านเพื่อวนไปเลข 1</li><li>ดูช่องคอร์ดถัดไปเพื่อเตรียมมือ พอเล่น D ครบห้องให้วนกลับ G</li></ol><p class="check"><strong>เช็กท้ายหน้า</strong> ยังนับเลข 3 ได้ตรงจังหวะ คอร์ดดังต่อ และตีขึ้นทันคำว่า “และ” ถัดมา</p></section>
 </main>
 <script>
 "use strict";
 const pattern = "D-DU-UD-";
 const highlights = [4, 5];
 const count = ["1","และ","2","และ","3","และ","4","และ"];
-const symbol = {D:"↓",U:"↑","-":"·"};
+const symbol = {D:"↓",U:"↑","-":"○"};
 const instruction = {D:"ตีลง",U:"ตีขึ้น","-":"ผ่านสาย"};
 const grid = document.querySelector("#grid");
 const play = document.querySelector("#play");
