@@ -163,7 +163,7 @@ function schedule(active,index,at) {
   const measure = Math.floor((index-countIn)/stepsPerMeasure);
   const pitches = progression[measure%progression.length].notes;
   const notes=stroke==="D"?pitches:pitches.slice(-3).reverse();
-  notes.forEach((frequency,offset)=>tone(active,at+offset*.009,frequency,0.038,Math.min(0.24,active.stepTime*0.86), "triangle"));
+  notes.forEach((frequency,offset)=>tone(active,at+offset*.009,frequency,0.085,Math.min(0.24,active.stepTime*0.86), "triangle"));
 }
 function scheduleAhead(active) {
   if(session!==active) return;

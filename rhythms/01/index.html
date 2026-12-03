@@ -159,7 +159,7 @@ function playStep(active, step, at) {
   if (!guide.checked || move === "-") return;
   const notes = move === "D" ? pitches : upstroke;
   const duration = Math.min(0.3, active.durations[slot] * active.stepTime);
-  const level = onBeat ? 0.060 : 0.032;
+  const level = onBeat ? 0.135 : 0.072;
   notes.forEach((hz, index) => tone(active.bus, at + index * 0.007, hz, level, duration, "triangle"));
 }
 function schedule(active) {

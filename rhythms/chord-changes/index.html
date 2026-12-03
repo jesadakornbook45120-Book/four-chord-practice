@@ -260,7 +260,7 @@ function playStep(active, step, at) {
   const beat = Math.floor((step - active.moves.length) / active.division);
   const notes = pitches[chordAt(active.chords, beat)][move];
   const duration = Math.min(0.3, active.durations[slot] * active.stepTime);
-  const level = onBeat ? 0.060 : 0.032;
+  const level = onBeat ? 0.135 : 0.072;
   notes.forEach((hz, index) => tone(active.bus, at + index * 0.007, hz, level, duration, "triangle"));
 }
 function schedule(active) {
