@@ -15,7 +15,8 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
 .panel{border-radius:15px;padding:clamp(11px,3vw,22px);background:var(--ink);color:var(--cream)}
 .readout{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.readout b{white-space:nowrap;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.beat{display:grid;grid-template-columns:repeat(var(--division),minmax(0,1fr));background:#385649;border-radius:7px;overflow:hidden;padding:2px}
-.cell{display:grid;text-align:center;place-content:center;min-width:0;min-height:59px;border-radius:5px;gap:2px}.count{font-size:clamp(10px,2.9vw,16px)}.stroke{font:bold clamp(15px,4vw,29px)/1.1 system-ui;color:var(--gold)}.pass .stroke{font-size:clamp(11px,2.6vw,17px);color:#fff6df}.current{background:var(--gold);color:#382617;box-shadow:inset 0 -3px #9f5128}.current .stroke{color:#382617}.counting .stroke{visibility:hidden}
+.cell{display:grid;text-align:center;place-content:center;min-width:0;min-height:59px;border-radius:5px;gap:2px}.count{font-size:clamp(10px,2.9vw,16px)}.stroke{font:bold clamp(15px,4vw,29px)/1.1 system-ui;color:var(--gold)}.pass .stroke{font-size:clamp(11px,2.6vw,17px);color:#fff6df}.current{background:var(--gold);color:#382617;box-shadow:inset 0 -3px #9f5128}.current .stroke{color:#382617}.counting .stroke,.counting .accent::before{visibility:hidden}
+.cell::before{content:"";display:block;height:10px}.accent::before{content:">";font:bold 13px/10px system-ui;color:var(--gold)}.current.accent::before{color:#382617}.accent .count{font-weight:700}
 .legend{font-size:.85rem;margin:8px 0 13px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}#play{border:0;background:var(--gold);min-width:110px;padding:0 12px;color:#382617}select{background:var(--cream);color:var(--ink);padding:0 5px}label{display:inline-flex;align-items:center;gap:5px}input{width:17px;height:17px;accent-color:var(--gold)}
 #error:not(:empty){margin-top:8px;color:#ffdb9f}.notes{border:1px solid #d6cbb9;background:var(--cream);border-radius:12px;padding:12px 15px;margin-top:15px}.notes h2{font-size:19px;margin:0 0 4px}.notes ol{padding-left:21px;margin:0}.notes li+li{margin-top:3px}
 @media(max-width:380px){main{padding-inline:10px}.panel{padding-inline:8px}.grid{gap:3px}.beat{padding:1px}}
@@ -33,7 +34,7 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
   <section class="panel" aria-label="เครื่องฝึกตีคอร์ด">
     <div class="readout"><span id="status" role="status">พร้อมฝึก</span><b>คอร์ด G · 4/4</b></div>
     <div class="grid" id="grid" aria-label="จังหวะและทิศทางปิ๊ก"></div>
-    <p class="legend">↓ ตีลง　 ↑ ตีขึ้น　 ○ มือผ่านโดยไม่แตะสาย</p>
+    <p class="legend">↓ ตีลง　 ↑ ตีขึ้น　 ○ มือผ่านโดยไม่แตะสาย<br><strong>&gt; เน้นจังหวะหลัก 1–2–3–4</strong> ตีให้หนักกว่าเสียงย่อยเล็กน้อย</p>
     <div class="controls">
       <button id="play" type="button">เริ่มฝึก</button>
       <label>ความเร็ว <select id="tempo">
@@ -87,9 +88,12 @@ function select(number) {
   grid.style.setProperty("--division", selected.beats[0].length);
   grid.innerHTML = selected.beats.map((beat, index) => {
     const counts = [index + 1, ...selected.subdivisions];
-    const steps = [...beat].map((move, i) =>
-      `<div class="cell ${move === "-" ? "pass" : ""}" aria-label="${counts[i]} ${instructions[move]}"><span class="count">${counts[i]}</span><span class="stroke">${symbols[move]}</span></div>`
-    ).join("");
+    const steps = [...beat].map((move, i) => {
+      const accent = i === 0 && move !== "-";
+      const style = accent ? "accent" : move === "-" ? "pass" : "";
+      const cue = accent ? " เน้นจังหวะหลัก" : "";
+      return `<div class="cell ${style}" aria-label="${counts[i]} ${instructions[move]}${cue}"><span class="count">${counts[i]}</span><span class="stroke">${symbols[move]}</span></div>`;
+    }).join("");
     return `<div class="beat">${steps}</div>`;
   }).join("");
   cells = [...grid.querySelectorAll(".cell")];
@@ -121,14 +125,16 @@ function tone(bus, at, hz, level, duration, type) {
 }
 function playStep(active, step, at) {
   const slot = step % active.moves.length;
-  if (slot % active.division === 0 && (step < active.moves.length || click.checked)) {
+  const onBeat = slot % active.division === 0;
+  if (onBeat && (step < active.moves.length || click.checked)) {
     tone(active.bus, at, slot === 0 ? 1250 : 790, 0.12, 0.07, "sine");
   }
   const move = active.moves[slot];
   if (step < active.moves.length || !guide.checked || move === "-") return;
   const notes = move === "D" ? pitches : upstroke;
   const duration = Math.min(0.3, active.durations[slot] * active.stepTime);
-  notes.forEach((hz, index) => tone(active.bus, at + index * 0.007, hz, 0.044, duration, "triangle"));
+  const level = onBeat ? 0.060 : 0.032;
+  notes.forEach((hz, index) => tone(active.bus, at + index * 0.007, hz, level, duration, "triangle"));
 }
 function schedule(active) {
   if (session !== active) return;
