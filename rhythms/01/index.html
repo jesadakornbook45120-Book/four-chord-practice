@@ -76,7 +76,7 @@ const play = document.querySelector("#play");
 const tempo = document.querySelector("#tempo");
 const repeat = document.querySelector("#repeat");
 const volume = document.querySelector("#volume");
-const volumeValue = document.querySelector("#volume");
+const volumeValue = document.querySelector("#volume-value");
 
 function volumeGain() {
   return 0.021 * Number(volume.value);
@@ -164,7 +164,6 @@ function playStep(active, step, at) {
 }
 function schedule(active) {
   if (session !== active) return;
-  syncVolume();
   const now = context.currentTime;
   active.next = Math.max(active.next, Math.ceil((now - 0.035 - active.start) / active.stepTime));
   while (active.next < active.end && active.start + active.next * active.stepTime < now + 0.12) {

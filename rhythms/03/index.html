@@ -53,7 +53,7 @@ const status = document.querySelector("#status");
 const error = document.querySelector("#error");
 const repeat = document.querySelector("#repeat");
 const volume = document.querySelector("#volume");
-const volumeValue = document.querySelector("#volume");
+const volumeValue = document.querySelector("#volume-value");
 
 function volumeGain() {
   return 0.021 * Number(volume.value);
@@ -167,7 +167,6 @@ function schedule(active,index,at) {
 }
 function scheduleAhead(active) {
   if(session!==active) return;
-  syncVolume();
   const elapsed = Math.floor((context.currentTime-active.start)/active.stepTime);
   active.next = Math.max(active.next, elapsed);
   while(active.next<active.endStep && active.start+active.next*active.stepTime<context.currentTime+0.13) {
