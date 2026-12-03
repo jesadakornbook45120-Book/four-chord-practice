@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f2e6">
+<meta name="description" content="ฝึกเปลี่ยนคอร์ด G, C และ D ด้วยแพตเทิร์น 1–4 พร้อมตัวนับและเสียงกีตาร์ สำหรับหนังสือคอร์ดแรก เพลงแรก">
+<title>ฝึกเปลี่ยนคอร์ด | คอร์ดแรก เพลงแรก</title>
+<style>
+:root{color-scheme:light;background:#f8f2e6;color:#233b2f;font:16px/1.5 "Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif;--ink:#233b2f;--cream:#fffaf0;--rust:#963e20;--gold:#ffdb9f}
+*{box-sizing:border-box}body{margin:0}main{max-width:790px;margin:auto;padding:clamp(18px,5vw,44px) 16px 36px}
+header{border-top:3px solid var(--ink);padding:10px 0 16px}.brand{font-weight:700}h1{color:var(--rust);font-size:clamp(31px,7vw,52px);line-height:1.16;margin:7px 0 5px}p{margin:0}
+fieldset{border:0;padding:0;margin:0 0 15px;min-width:0}legend{font-weight:700;margin-bottom:6px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}button{border:1px solid #b7b8a3;background:var(--cream);color:var(--ink);font-weight:700}button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}:focus-visible{outline:3px solid #cb764a;outline-offset:3px}
+
+.stage-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stage-choices button{font-size:clamp(.7rem,3vw,.95rem);padding-inline:2px}
+.chord-readout{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
+.chord-readout div{padding:7px 10px;border:1px solid #668070;border-radius:8px}
+.chord-readout span{display:block;font-size:.8rem}
+.chord-readout strong{display:block;font-size:clamp(23px,6vw,37px);line-height:1.12;color:var(--gold)}
+.chord-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 5px}
+.chord-span{display:block;text-align:center;padding:3px;background:#e7eade;color:var(--ink);border-radius:5px;font-weight:700}
+.chord-span.playing{background:var(--gold);color:#382617}
+.panel{border-radius:15px;padding:clamp(11px,3vw,22px);background:var(--ink);color:var(--cream)}
+.readout{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.readout b{white-space:nowrap;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.beat{display:grid;grid-template-columns:repeat(var(--division),minmax(0,1fr));background:#385649;border-radius:7px;overflow:hidden;padding:2px}
+.cell{display:grid;text-align:center;place-content:center;min-width:0;min-height:59px;border-radius:5px;gap:2px}.count{font-size:clamp(10px,2.9vw,16px)}.stroke{font:bold clamp(15px,4vw,29px)/1.1 system-ui;color:var(--gold)}.pass .stroke{font-size:clamp(11px,2.6vw,17px);color:#fff6df}.current{background:var(--gold);color:#382617;box-shadow:inset 0 -3px #9f5128}.current .stroke{color:#382617}.counting .stroke,.counting .accent::before{visibility:hidden}
+.cell::before{content:"";display:block;height:10px}.accent::before{content:">";font:bold 13px/10px system-ui;color:var(--gold)}.current.accent::before{color:#382617}.accent .count{font-weight:700}
+.legend{font-size:.85rem;margin:8px 0 13px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}#play{border:0;background:var(--gold);min-width:110px;padding:0 12px;color:#382617}select{background:var(--cream);color:var(--ink);padding:0 5px}label{display:inline-flex;align-items:center;gap:5px}input{width:17px;height:17px;accent-color:var(--gold)}
+#error:not(:empty){margin-top:8px;color:#ffdb9f}.notes{border:1px solid #d6cbb9;background:var(--cream);border-radius:12px;padding:12px 15px;margin-top:15px}.notes h2{font-size:19px;margin:0 0 4px}.notes ol{padding-left:21px;margin:0}.notes li+li{margin-top:3px}
+@media(max-width:380px){main{padding-inline:10px}.panel{padding-inline:8px}.grid{gap:3px}.beat{padding:1px}}
+</style>
+</head>
+<body>
+<main>
+  <header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>ฝึกเปลี่ยนคอร์ด</h1><p>เลือกแพตเทิร์น แล้วซ้อมเปลี่ยนคอร์ดให้ทันเลขที่กำหนด</p></header>
+  <fieldset><legend>เลือกแพตเทิร์น</legend><div class="choices" id="choices">
+    <button type="button" data-pattern="1" aria-label="แพตเทิร์น 1">1</button>
+    <button type="button" data-pattern="2" aria-label="แพตเทิร์น 2">2</button>
+    <button type="button" data-pattern="3" aria-label="แพตเทิร์น 3">3</button>
+    <button type="button" data-pattern="4" aria-label="แพตเทิร์น 4">4</button>
+  </div></fieldset>
+  <fieldset>
+    <legend>เลือกขั้นฝึก</legend>
+    <div class="choices stage-choices">
+      <button type="button" data-stage="1">คอร์ดละ 1 ห้อง</button>
+      <button type="button" data-stage="2">ห้องละ 2 คอร์ด</button>
+      <button type="button" data-stage="3">ห้องละ 3 คอร์ด</button>
+    </div>
+  </fieldset>
+  <section class="panel" aria-label="เครื่องฝึกเปลี่ยนคอร์ด">
+    <div class="readout"><span id="status" role="status">พร้อมฝึก</span><b>4/4</b></div>
+    <div class="chord-readout" aria-label="คอร์ดที่ใช้ฝึก">
+      <div><span id="current-label">คอร์ดเริ่มต้น</span><strong id="current-chord">G</strong></div>
+      <div><span>คอร์ดถัดไป</span><strong id="next-chord">C</strong></div>
+    </div>
+    <div class="chord-track" id="chord-track" aria-label="คอร์ดในห้องนี้"></div>
+    <div class="grid" id="grid" aria-label="จังหวะและทิศทางปิ๊ก"></div>
+    <p class="legend">↓ ตีลง　 ↑ ตีขึ้น　 ○ มือผ่านโดยไม่แตะสาย<br><strong>&gt; ฝึกแอคเซนต์ (Accent) ตรงจังหวะหลัก 1–2–3–4</strong><br>พอได้ยินเสียง “ตึ้บ” ให้ลงน้ำหนักมือขวาตรงเลขนั้น ตีให้หนักกว่าจังหวะย่อยเล็กน้อย</p>
+    <div class="controls">
+      <button id="play" type="button">เริ่มฝึก</button>
+      <label>ความเร็ว <select id="tempo">
+        <option>40</option><option>45</option><option selected>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option>
+      </select> BPM</label>
+      <label><input id="click" type="checkbox" checked> คลิก</label>
+      <label><input id="accent" type="checkbox" checked> เสียงเน้น 1–2–3–4</label>
+      <label><input id="guide" type="checkbox" checked> เสียงตัวอย่างกีตาร์</label>
+      <label><input id="repeat" type="checkbox"> วนต่อเนื่อง</label>
+    </div>
+    <p id="error" role="alert"></p>
+  </section>
+  <section class="notes"><h2>วิธีฝึก</h2><ol>
+    <li>ฟังเสียงคลิกนำ 4 จังหวะ แล้วเริ่มตีที่เลข 1 ของห้องถัดไป</li>
+    <li id="stage-tip"></li>
+    <li id="tip"></li>
+    <li>ซ้อมให้ครบ 4 รอบ แล้วค่อยเพิ่มความเร็วหรือขยับขั้น</li>
+  </ol></section>
+</main>
+<script>
+"use strict";
+
+// Each string is one beat. Its characters mark evenly spaced hand motions within that beat.
+const patterns = [
+  { beats: ["D","D","D","D"], subdivisions: [], tip: "นับ 1–2–3–4 ให้สม่ำเสมอ ตีลงตรงทุกเลข แล้ววนจาก 4 กลับไป 1" },
+  { beats: ["D-","DU","DU","D-"], subdivisions: ["และ"], tip: "ตีลงตรงทุกเลข แล้วตีขึ้นตรง “และ” หลังเลข 2 กับ 3" },
+  { beats: ["D---","D-DU","DUD-","D-D-"], subdivisions: ["อี","และ","อะ"], tip: "ลองนับ “หนึ่ง–อี–และ–อะ” ก่อน แยกซ้อมกลุ่มตี 3 ครั้งที่จังหวะ 2 และ 3 แล้วค่อยต่อกัน" },
+  { beats: ["D-D-","D-DU","DUD-","D-DU"], subdivisions: ["อี","และ","อะ"], tip: "จังหวะ 1 ตีที่ “1–และ” แล้วใช้ “4–และ–อะ” ในจังหวะ 4 เหมือนจังหวะ 2" }
+];
+const exercises = [
+  { chords: ["G","G","G","G", "C","C","C","C", "D","D","D","D"], tip: "เล่น G, C และ D อย่างละ 1 ห้อง เปลี่ยนคอร์ดตรงเลข 1 ของห้องใหม่" },
+  { chords: ["G","G","C","C"], tip: "เล่น G ที่จังหวะ 1–2 เปลี่ยนเป็น C ตรงเลข 3 แล้วกลับ G ตรงเลข 1" },
+  { chords: ["G","C","D","D"], tip: "เล่น G ตรงเลข 1, C ตรงเลข 2 และ D ตรงเลข 3–4 แล้วกลับ G ตรงเลข 1" }
+];
+const symbols = { D:"↓", U:"↑", "-":"○" };
+const instructions = { D:"ตีลง", U:"ตีขึ้น", "-":"มือผ่าน" };
+const buttons = [...document.querySelectorAll("[data-pattern]")];
+const stageButtons = [...document.querySelectorAll("[data-stage]")];
+const stageTip = document.querySelector("#stage-tip");
+const currentLabel = document.querySelector("#current-label");
+const currentChord = document.querySelector("#current-chord");
+const nextChord = document.querySelector("#next-chord");
+const chordTrack = document.querySelector("#chord-track");
+const grid = document.querySelector("#grid");
+const status = document.querySelector("#status");
+const play = document.querySelector("#play");
+const tempo = document.querySelector("#tempo");
+const repeat = document.querySelector("#repeat");
+const click = document.querySelector("#click");
+const accentSound = document.querySelector("#accent");
+const guide = document.querySelector("#guide");
+const error = document.querySelector("#error");
+const tip = document.querySelector("#tip");
+const voicings = {
+  G: [43,47,50,55,59,67],
+  C: [48,52,55,60,64],
+  D: [50,57,62,66]
+};
+const pitches = Object.fromEntries(Object.entries(voicings).map(([name, notes]) => {
+  const down = notes.map(note => 440 * 2 ** ((note - 69) / 12));
+  return [name, { D: down, U: down.slice(-3).reverse() }];
+}));
+let context;
+let session;
+let selected;
+let exercise = exercises[0];
+let cells;
+
+function chordAt(chords, beat) {
+  return chords[beat % chords.length];
+}
+function renderChords(beat = 0, playing = false) {
+  const chords = exercise.chords;
+  const current = chordAt(chords, beat);
+  const offset = (beat % chords.length) + 1;
+  const next = [...chords.slice(offset), ...chords.slice(0, offset)].find(chord => chord !== current);
+  currentLabel.textContent = playing ? "คอร์ดที่เล่น" : "คอร์ดเริ่มต้น";
+  currentChord.textContent = current;
+  nextChord.textContent = next;
+  const measureStart = beat - beat % 4;
+  const groups = [];
+  for (let part = 0; part < 4; part++) {
+    const chord = chordAt(chords, measureStart + part);
+    const previous = groups.at(-1);
+    if (previous?.chord === chord) previous.width++;
+    else groups.push({chord, start:part, width:1});
+  }
+  chordTrack.innerHTML = groups.map(({chord,start,width}) => {
+    const live = playing && beat % 4 >= start && beat % 4 < start + width;
+    return `<span class="chord-span${live ? " playing" : ""}" style="grid-column:span ${width}">${chord}</span>`;
+  }).join("");
+}
+
+function selectStage(number) {
+  exercise = exercises[number - 1];
+  stop("พร้อมฝึก");
+  stageButtons.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.stage) === number)));
+  stageTip.textContent = exercise.tip;
+}
+stageButtons.forEach(button => button.addEventListener("click", () => selectStage(Number(button.dataset.stage))));
+
+function select(number) {
+  stop("พร้อมฝึก");
+  selected = patterns[number - 1];
+  buttons.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.pattern) === number)));
+  grid.style.setProperty("--division", selected.beats[0].length);
+  grid.innerHTML = selected.beats.map((beat, index) => {
+    const counts = [index + 1, ...selected.subdivisions];
+    const steps = [...beat].map((move, i) => {
+      const accent = i === 0 && move !== "-";
+      const style = accent ? "accent" : move === "-" ? "pass" : "";
+      const cue = accent ? " เน้นจังหวะหลัก" : "";
+      return `<div class="cell ${style}" aria-label="${counts[i]} ${instructions[move]}${cue}"><span class="count">${counts[i]}</span><span class="stroke">${symbols[move]}</span></div>`;
+    }).join("");
+    return `<div class="beat">${steps}</div>`;
+  }).join("");
+  cells = [...grid.querySelectorAll(".cell")];
+  tip.textContent = selected.tip;
+}
+function readHash() {
+  const number = Number(location.hash.slice(1));
+  select(number >= 1 && number <= 4 && Number.isInteger(number) ? number : 1);
+}
+buttons.forEach(button => button.addEventListener("click", () => {
+  history.replaceState(null, "", "#" + button.dataset.pattern);
+  readHash();
+}));
+window.addEventListener("hashchange", readHash);
+selectStage(1);
+readHash();
+
+function tone(bus, at, hz, level, duration, type) {
+  const oscillator = context.createOscillator();
+  const envelope = context.createGain();
+  oscillator.type = type;
+  oscillator.frequency.value = hz;
+  envelope.gain.setValueAtTime(0.0001, at);
+  envelope.gain.exponentialRampToValueAtTime(level, at + 0.005);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+  oscillator.connect(envelope).connect(bus);
+  oscillator.start(at);
+  oscillator.stop(at + duration + 0.008);
+  oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+}
+function playStep(active, step, at) {
+  const slot = step % active.moves.length;
+  const onBeat = slot % active.division === 0;
+  const countingIn = step < active.moves.length;
+  if (onBeat && (countingIn || click.checked)) {
+    tone(active.bus, at, slot === 0 ? 1250 : 790, 0.12, 0.07, "sine");
+  }
+  if (countingIn) return;
+  if (onBeat && accentSound.checked) {
+    tone(active.bus, at, 196, 0.19, 0.115, "triangle");
+    tone(active.bus, at, 392, 0.10, 0.045, "sine");
+  }
+  const move = active.moves[slot];
+  if (!guide.checked || move === "-") return;
+  const beat = Math.floor((step - active.moves.length) / active.division);
+  const notes = pitches[chordAt(active.chords, beat)][move];
+  const duration = Math.min(0.3, active.durations[slot] * active.stepTime);
+  const level = onBeat ? 0.060 : 0.032;
+  notes.forEach((hz, index) => tone(active.bus, at + index * 0.007, hz, level, duration, "triangle"));
+}
+function schedule(active) {
+  if (session !== active) return;
+  const now = context.currentTime;
+  active.next = Math.max(active.next, Math.ceil((now - 0.035 - active.start) / active.stepTime));
+  while (active.next < active.end && active.start + active.next * active.stepTime < now + 0.12) {
+    playStep(active, active.next, Math.max(now, active.start + active.next * active.stepTime));
+    active.next++;
+  }
+}
+function show(active) {
+  if (session !== active) return;
+  const step = Math.floor((context.currentTime - active.start) / active.stepTime);
+  if (step >= active.end) {
+    stop("ฝึกครบ 4 รอบแล้ว");
+    return;
+  }
+  if (step >= 0 && step !== active.visible) {
+    const slot = step % active.moves.length;
+    const counting = step < active.moves.length;
+    const beat = Math.floor((step - active.moves.length) / active.division);
+    const round = Math.floor(beat / active.chords.length) + 1;
+    const measure = Math.floor((beat % active.chords.length) / 4) + 1;
+    const message = counting ? "นับนำ 1 ห้อง" : `รอบที่ ${round}${active.end === Infinity ? "" : " / 4"} · ห้องที่ ${measure}`;
+    if (!counting && slot % active.division === 0) renderChords(beat, true);
+    if (status.textContent !== message) status.textContent = message;
+    grid.classList.toggle("counting", counting);
+    cells.forEach((cell, index) => cell.classList.toggle("current", index === slot && (!counting || slot % active.division === 0)));
+    active.visible = step;
+  }
+  active.frame = requestAnimationFrame(() => show(active));
+}
+function stop(message) {
+  if (session) {
+    clearInterval(session.timer);
+    cancelAnimationFrame(session.frame);
+    session.bus.disconnect();
+    session = undefined;
+    cells.forEach(cell => cell.classList.remove("current"));
+    grid.classList.remove("counting");
+  }
+  play.textContent = "เริ่มฝึก";
+  tempo.disabled = false;
+  repeat.disabled = false;
+  status.textContent = message;
+  renderChords();
+}
+play.addEventListener("click", async () => {
+  if (session) {
+    stop("หยุดฝึก");
+    return;
+  }
+  play.disabled = true;
+  error.textContent = "";
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    context ||= new Audio();
+    await context.resume();
+    if (document.hidden) return;
+    const bus = context.createGain();
+    bus.gain.value = 0.85;
+    bus.connect(context.destination);
+    const moves = selected.beats.join("");
+    const durations = [...moves].map((_, index) => {
+      const next = [...moves].findIndex((move, position) => position > index && move !== "-");
+      return (next === -1 ? moves.length : next) - index;
+    });
+    const division = selected.beats[0].length;
+    const chords = exercise.chords;
+    const end = repeat.checked ? Infinity : moves.length + chords.length * division * 4;
+    const active = { bus, moves, durations, division, chords, end,
+      start: context.currentTime + 0.10, stepTime: 60 / Number(tempo.value) / division, next: 0, visible: -1 };
+    session = active;
+    tempo.disabled = true;
+    repeat.disabled = true;
+    play.textContent = "หยุดฝึก";
+    status.textContent = "นับนำ 1 ห้อง";
+    active.timer = setInterval(() => schedule(active), 25);
+    schedule(active);
+    show(active);
+  } catch {
+    stop("พร้อมฝึก");
+    error.textContent = "เริ่มเสียงไม่ได้ ลองตรวจการตั้งค่าเสียงแล้วกดเริ่มอีกครั้ง";
+  } finally {
+    play.disabled = false;
+  }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && session) stop("หยุดฝึก"); });
+window.addEventListener("pagehide", () => { if (session) stop("หยุดฝึก"); });
+</script>
+</body>
+</html>
