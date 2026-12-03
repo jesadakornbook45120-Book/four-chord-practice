@@ -33,6 +33,9 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
 .notes h3{font-size:1rem;margin:13px 0 4px}
 .notes ul{padding-left:21px;margin:5px 0 0}
 @media(max-width:380px){main{padding-inline:10px}.panel{padding-inline:8px}.grid{gap:3px}.beat{padding:1px}}
+.volume-control{min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.volume-control input{width:clamp(76px,19vw,118px);height:24px;accent-color:#ffdb9f}
+.volume-control output{min-width:3.2em;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -70,6 +73,7 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
       <label><input id="click" type="checkbox" checked> คลิก</label>
       <label><input id="accent" type="checkbox" checked> เสียงเน้น 1–2–3–4</label>
       <label><input id="guide" type="checkbox" checked> เสียงตัวอย่างกีตาร์</label>
+      <label class="volume-control" for="volume">ความดัง <input id="volume" type="range" min="0" max="125" step="5" value="100"> <output id="volume-value" for="volume" aria-hidden="true">100%</output></label>
       <label><input id="repeat" type="checkbox"> วนต่อเนื่อง</label>
     </div>
     <p id="error" role="alert"></p>
@@ -128,6 +132,16 @@ const status = document.querySelector("#status");
 const play = document.querySelector("#play");
 const tempo = document.querySelector("#tempo");
 const repeat = document.querySelector("#repeat");
+const volume = document.querySelector("#volume");
+const volumeValue = document.querySelector("#volume");
+
+function volumeGain() {
+  return 0.021 * Number(volume.value);
+}
+volume.addEventListener("input", () => {
+  volumeValue.textContent = volume.value + "%";
+  if (session) session.bus.gain.setTargetAtTime(volumeGain(), context.currentTime, 0.025);
+});
 const click = document.querySelector("#click");
 const accentSound = document.querySelector("#accent");
 const guide = document.querySelector("#guide");
@@ -281,6 +295,7 @@ function stop(message) {
     clearInterval(session.timer);
     cancelAnimationFrame(session.frame);
     session.bus.disconnect();
+    session.compressor.disconnect();
     session = undefined;
     cells.forEach(cell => cell.classList.remove("current"));
     grid.classList.remove("counting");
@@ -304,8 +319,14 @@ play.addEventListener("click", async () => {
     await context.resume();
     if (document.hidden) return;
     const bus = context.createGain();
-    bus.gain.value = 0.85;
-    bus.connect(context.destination);
+    bus.gain.value = volumeGain();
+    const compressor = context.createDynamicsCompressor();
+    compressor.threshold.value = -10;
+    compressor.knee.value = 8;
+    compressor.ratio.value = 10;
+    compressor.attack.value = 0.003;
+    compressor.release.value = 0.12;
+    bus.connect(compressor).connect(context.destination);
     const moves = selected.beats.join("");
     const durations = [...moves].map((_, index) => {
       const next = [...moves].findIndex((move, position) => position > index && move !== "-");
@@ -314,7 +335,7 @@ play.addEventListener("click", async () => {
     const division = selected.beats[0].length;
     const chords = exercise.chords;
     const end = repeat.checked ? Infinity : moves.length + chords.length * division * 4;
-    const active = { bus, moves, durations, division, chords, end,
+    const active = { bus, compressor, moves, durations, division, chords, end,
       start: context.currentTime + 0.10, stepTime: 60 / Number(tempo.value) / division, next: 0, visible: -1 };
     session = active;
     tempo.disabled = true;

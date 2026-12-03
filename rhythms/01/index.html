@@ -20,6 +20,9 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
 .legend{font-size:.85rem;margin:8px 0 13px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}#play{border:0;background:var(--gold);min-width:110px;padding:0 12px;color:#382617}select{background:var(--cream);color:var(--ink);padding:0 5px}label{display:inline-flex;align-items:center;gap:5px}input{width:17px;height:17px;accent-color:var(--gold)}
 #error:not(:empty){margin-top:8px;color:#ffdb9f}.notes{border:1px solid #d6cbb9;background:var(--cream);border-radius:12px;padding:12px 15px;margin-top:15px}.notes h2{font-size:19px;margin:0 0 4px}.notes ol{padding-left:21px;margin:0}.notes li+li{margin-top:3px}
 @media(max-width:380px){main{padding-inline:10px}.panel{padding-inline:8px}.grid{gap:3px}.beat{padding:1px}}
+.volume-control{min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.volume-control input{width:clamp(76px,19vw,118px);height:24px;accent-color:#ffdb9f}
+.volume-control output{min-width:3.2em;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -43,6 +46,7 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
       <label><input id="click" type="checkbox" checked> คลิก</label>
       <label><input id="accent" type="checkbox" checked> เสียงเน้น 1–2–3–4</label>
       <label><input id="guide" type="checkbox" checked> เสียงตัวอย่างกีตาร์</label>
+      <label class="volume-control" for="volume">ความดัง <input id="volume" type="range" min="0" max="125" step="5" value="100"> <output id="volume-value" for="volume" aria-hidden="true">100%</output></label>
       <label><input id="repeat" type="checkbox"> วนต่อเนื่อง</label>
     </div>
     <p id="error" role="alert"></p>
@@ -71,6 +75,16 @@ const status = document.querySelector("#status");
 const play = document.querySelector("#play");
 const tempo = document.querySelector("#tempo");
 const repeat = document.querySelector("#repeat");
+const volume = document.querySelector("#volume");
+const volumeValue = document.querySelector("#volume");
+
+function volumeGain() {
+  return 0.021 * Number(volume.value);
+}
+volume.addEventListener("input", () => {
+  volumeValue.textContent = volume.value + "%";
+  if (session) session.bus.gain.setTargetAtTime(volumeGain(), context.currentTime, 0.025);
+});
 const click = document.querySelector("#click");
 const accentSound = document.querySelector("#accent");
 const guide = document.querySelector("#guide");
@@ -177,6 +191,7 @@ function stop(message) {
     clearInterval(session.timer);
     cancelAnimationFrame(session.frame);
     session.bus.disconnect();
+    session.compressor.disconnect();
     session = undefined;
     cells.forEach(cell => cell.classList.remove("current"));
     grid.classList.remove("counting");
@@ -199,15 +214,21 @@ play.addEventListener("click", async () => {
     await context.resume();
     if (document.hidden) return;
     const bus = context.createGain();
-    bus.gain.value = 0.85;
-    bus.connect(context.destination);
+    bus.gain.value = volumeGain();
+    const compressor = context.createDynamicsCompressor();
+    compressor.threshold.value = -10;
+    compressor.knee.value = 8;
+    compressor.ratio.value = 10;
+    compressor.attack.value = 0.003;
+    compressor.release.value = 0.12;
+    bus.connect(compressor).connect(context.destination);
     const moves = selected.beats.join("");
     const durations = [...moves].map((_, index) => {
       const next = [...moves].findIndex((move, position) => position > index && move !== "-");
       return (next === -1 ? moves.length : next) - index;
     });
     const division = selected.beats[0].length;
-    const active = { bus, moves, durations, division, end: repeat.checked ? Infinity : moves.length * 5,
+    const active = { bus, compressor, moves, durations, division, end: repeat.checked ? Infinity : moves.length * 5,
       start: context.currentTime + 0.10, stepTime: 60 / Number(tempo.value) / division, next: 0, visible: -1 };
     session = active;
     tempo.disabled = true;

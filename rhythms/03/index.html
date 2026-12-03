@@ -9,7 +9,10 @@ h1{font-size:clamp(29px,6vw,53px);line-height:1.2;margin:12px 0 8px;color:#81391
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px}button,select{font:inherit;border-radius:10px;min-height:44px;padding:5px 13px}button{border:0;background:#ffdb9f;color:#382617;font-weight:700;min-width:106px}select{border:1px solid #e6d0aa;background:#fffaf0;color:#233b2f}a,button,select,input{outline-offset:3px}.actions label{white-space:nowrap}.legend{font-size:.9rem;margin:12px 0 0;color:#fff3da}.error{color:#ffecbb;margin:0}.error:empty{display:none}
 .notes{border:1px solid #d6cbb9;background:var(--cream);border-radius:14px;padding:13px 17px;margin-top:19px}.chord-status{display:grid;grid-template-columns:1fr 1fr;border:1px solid #658273;border-radius:11px;margin:10px 0 9px;padding:7px 10px;gap:8px}.chord-status div{min-width:0}.chord-status span{font-size:.84rem;color:#e4eddc;display:block}.chord-status strong{font-size:clamp(24px,6vw,42px);font-weight:800;line-height:1.08}.chord-status div:first-child strong{color:#ffdb9f}.progression{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;list-style:none;margin:0;padding:0}.progression li{margin:0;border:1px solid #6d8979;border-radius:7px;text-align:center;font-weight:700;padding:1px 0}.progression [aria-current="true"]{background:#ffdb9f;color:#382617;border-color:#ffdb9f}
 h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0}.check{margin:0;color:#813919}
-.refs{font-size:.82rem;color:#4d6153}.refs a{color:#2a5946;text-underline-offset:2px}</style></head><body>
+.refs{font-size:.82rem;color:#4d6153}.refs a{color:#2a5946;text-underline-offset:2px}.volume-control{min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.volume-control input{width:clamp(76px,19vw,118px);height:24px;accent-color:#ffdb9f}
+.volume-control output{min-width:3.2em;font-variant-numeric:tabular-nums}
+</style></head><body>
 <main>
 <header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>จังหวะที่ 2 · ดิสโก้</h1><p class="goal">ตีครบทุกช่อง ให้ดัง “แชบ” เฉพาะจังหวะ 2 และ 4</p></header>
 <section class="panel" aria-label="เครื่องฝึกจังหวะ">
@@ -25,6 +28,7 @@ h2{font-size:21px;margin:0}ol{padding-left:22px;margin:5px 0 9px}li{margin:5px 0
 <label>ความเร็ว <select id="tempo"><option value="45">45 BPM</option><option value="50">50 BPM</option><option value="60">60 BPM</option><option value="72" selected>72 BPM</option><option value="84">84 BPM</option><option value="90">90 BPM</option><option value="100">100 BPM</option><option value="112">112 BPM</option></select></label>
 <label><input id="guide" type="checkbox" checked> เสียงตัวอย่างกีตาร์</label>
 <label><input id="drums" type="checkbox" checked> กลองประกอบ</label>
+<label class="volume-control" for="volume">ความดัง <input id="volume" type="range" min="0" max="125" step="5" value="100"> <output id="volume-value" for="volume" aria-hidden="true">100%</output></label>
 <label><input id="repeat" type="checkbox" checked> วนต่อเนื่อง</label>
 </div>
 <p class="legend">↓ ตีลงให้คอร์ดดัง　× ตีลงสายปิด　↑ ปัดขึ้นให้คอร์ดดัง</p>
@@ -48,6 +52,16 @@ const drums = document.querySelector("#drums");
 const status = document.querySelector("#status");
 const error = document.querySelector("#error");
 const repeat = document.querySelector("#repeat");
+const volume = document.querySelector("#volume");
+const volumeValue = document.querySelector("#volume");
+
+function volumeGain() {
+  return 0.021 * Number(volume.value);
+}
+volume.addEventListener("input", () => {
+  volumeValue.textContent = volume.value + "%";
+  if (session) session.bus.gain.setTargetAtTime(volumeGain(), context.currentTime, 0.025);
+});
 const activeChord = document.querySelector("#active-chord");
 const nextChord = document.querySelector("#next-chord");
 const chordCells = Array.from(document.querySelector("#progression").children);
@@ -164,6 +178,7 @@ function stop(message) {
   clearInterval(active.timer);
   cancelAnimationFrame(active.frame);
   active.bus.disconnect();
+  active.compressor.disconnect();
   cells.forEach(cell=>cell.classList.remove("current"));
   status.textContent=message;
   play.textContent="เริ่มฝึก";
@@ -209,11 +224,17 @@ play.addEventListener("click",async()=>{
       const samples=noiseBuffer.getChannelData(0);
       for(let i=0;i<samples.length;i++) samples[i]=Math.random()*2-1;
     }
-    const bus=context.createGain();
-    bus.gain.value=0.8;
-    bus.connect(context.destination);
+    const bus = context.createGain();
+    bus.gain.value = volumeGain();
+    const compressor = context.createDynamicsCompressor();
+    compressor.threshold.value = -10;
+    compressor.knee.value = 8;
+    compressor.ratio.value = 10;
+    compressor.attack.value = 0.003;
+    compressor.release.value = 0.12;
+    bus.connect(compressor).connect(context.destination);
     const endStep = repeat.checked ? Infinity : countIn+stepsPerProgression;
-    const active={bus, endStep, start:context.currentTime+0.12, stepTime:30/Number(tempo.value),next:0,visible:-1,timer:0,frame:0};
+    const active={bus, compressor, endStep, start:context.currentTime+0.12, stepTime:30/Number(tempo.value),next:0,visible:-1,timer:0,frame:0};
     session=active;
     play.textContent="หยุดฝึก";
     tempo.disabled=true;
