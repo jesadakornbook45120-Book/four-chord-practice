@@ -41,6 +41,7 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
         <option>40</option><option>45</option><option selected>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option>
       </select> BPM</label>
       <label><input id="click" type="checkbox" checked> คลิก</label>
+      <label><input id="accent" type="checkbox" checked> เสียงเน้น 1–2–3–4</label>
       <label><input id="guide" type="checkbox" checked> เสียงตัวอย่างกีตาร์</label>
       <label><input id="repeat" type="checkbox"> วนต่อเนื่อง</label>
     </div>
@@ -71,6 +72,7 @@ const play = document.querySelector("#play");
 const tempo = document.querySelector("#tempo");
 const repeat = document.querySelector("#repeat");
 const click = document.querySelector("#click");
+const accentSound = document.querySelector("#accent");
 const guide = document.querySelector("#guide");
 const error = document.querySelector("#error");
 const tip = document.querySelector("#tip");
@@ -126,11 +128,17 @@ function tone(bus, at, hz, level, duration, type) {
 function playStep(active, step, at) {
   const slot = step % active.moves.length;
   const onBeat = slot % active.division === 0;
-  if (onBeat && (step < active.moves.length || click.checked)) {
+  const countingIn = step < active.moves.length;
+  if (onBeat && (countingIn || click.checked)) {
     tone(active.bus, at, slot === 0 ? 1250 : 790, 0.12, 0.07, "sine");
   }
+  if (countingIn) return;
+  if (onBeat && accentSound.checked) {
+    tone(active.bus, at, 196, 0.19, 0.115, "triangle");
+    tone(active.bus, at, 392, 0.10, 0.045, "sine");
+  }
   const move = active.moves[slot];
-  if (step < active.moves.length || !guide.checked || move === "-") return;
+  if (!guide.checked || move === "-") return;
   const notes = move === "D" ? pitches : upstroke;
   const duration = Math.min(0.3, active.durations[slot] * active.stepTime);
   const level = onBeat ? 0.060 : 0.032;
