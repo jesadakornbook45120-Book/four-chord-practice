@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f2e6">
+<meta name="description" content="ฝึกตีคอร์ด G ทั้ง 4 แพตเทิร์นพร้อมตัวนับจังหวะและเสียงกีตาร์ สำหรับหนังสือคอร์ดแรก เพลงแรก">
+<title>ท่าฝึกจังหวะที่ 1 | คอร์ดแรก เพลงแรก</title>
+<style>
+:root{color-scheme:light;background:#f8f2e6;color:#233b2f;font:16px/1.5 "Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif;--ink:#233b2f;--cream:#fffaf0;--rust:#963e20;--gold:#ffdb9f}
+*{box-sizing:border-box}body{margin:0}main{max-width:790px;margin:auto;padding:clamp(18px,5vw,44px) 16px 36px}
+header{border-top:3px solid var(--ink);padding:10px 0 16px}.brand{font-weight:700}h1{color:var(--rust);font-size:clamp(31px,7vw,52px);line-height:1.16;margin:7px 0 5px}p{margin:0}
+fieldset{border:0;padding:0;margin:0 0 15px;min-width:0}legend{font-weight:700;margin-bottom:6px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}button{border:1px solid #b7b8a3;background:var(--cream);color:var(--ink);font-weight:700}button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}:focus-visible{outline:3px solid #cb764a;outline-offset:3px}
+.panel{border-radius:15px;padding:clamp(11px,3vw,22px);background:var(--ink);color:var(--cream)}
+.readout{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.readout b{white-space:nowrap;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.beat{display:grid;grid-template-columns:repeat(var(--division),minmax(0,1fr));background:#385649;border-radius:7px;overflow:hidden;padding:2px}
+.cell{display:grid;text-align:center;place-content:center;min-width:0;min-height:59px;border-radius:5px;gap:2px}.count{font-size:clamp(10px,2.9vw,16px)}.stroke{font:bold clamp(15px,4vw,29px)/1.1 system-ui;color:var(--gold)}.pass .stroke{font-size:clamp(11px,2.6vw,17px);color:#fff6df}.current{background:var(--gold);color:#382617;box-shadow:inset 0 -3px #9f5128}.current .stroke{color:#382617}.counting .stroke{visibility:hidden}
+.legend{font-size:.85rem;margin:8px 0 13px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}#play{border:0;background:var(--gold);min-width:110px;padding:0 12px;color:#382617}select{background:var(--cream);color:var(--ink);padding:0 5px}label{display:inline-flex;align-items:center;gap:5px}input{width:17px;height:17px;accent-color:var(--gold)}
+#error:not(:empty){margin-top:8px;color:#ffdb9f}.notes{border:1px solid #d6cbb9;background:var(--cream);border-radius:12px;padding:12px 15px;margin-top:15px}.notes h2{font-size:19px;margin:0 0 4px}.notes ol{padding-left:21px;margin:0}.notes li+li{margin-top:3px}
+@media(max-width:380px){main{padding-inline:10px}.panel{padding-inline:8px}.grid{gap:3px}.beat{padding:1px}}
+</style>
+</head>
+<body>
+<main>
+  <header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>ท่าฝึกจังหวะที่ 1</h1><p>จับคอร์ด G ค้างไว้ แล้วตีตามลูกศรทีละแพตเทิร์น</p></header>
+  <fieldset><legend>เลือกแพตเทิร์น</legend><div class="choices" id="choices">
+    <button type="button" data-pattern="1" aria-label="แพตเทิร์น 1">1</button>
+    <button type="button" data-pattern="2" aria-label="แพตเทิร์น 2">2</button>
+    <button type="button" data-pattern="3" aria-label="แพตเทิร์น 3">3</button>
+    <button type="button" data-pattern="4" aria-label="แพตเทิร์น 4">4</button>
+  </div></fieldset>
+  <section class="panel" aria-label="เครื่องฝึกตีคอร์ด">
+    <div class="readout"><span id="status" role="status">พร้อมฝึก</span><b>คอร์ด G · 4/4</b></div>
+    <div class="grid" id="grid" aria-label="จังหวะและทิศทางปิ๊ก"></div>
+    <p class="legend">↓ ตีลง　 ↑ ตีขึ้น　 ○ มือผ่านโดยไม่แตะสาย</p>
+    <div class="controls">
+      <button id="play" type="button">เริ่มฝึก</button>
+      <label>ความเร็ว <select id="tempo">
+        <option>40</option><option>45</option><option selected>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option>
+      </select> BPM</label>
+      <label><input id="click" type="checkbox" checked> คลิก</label>
+      <label><input id="guide" type="checkbox" checked> เสียงตัวอย่างกีตาร์</label>
+      <label><input id="repeat" type="checkbox"> วนต่อเนื่อง</label>
+    </div>
+    <p id="error" role="alert"></p>
+  </section>
+  <section class="notes"><h2>วิธีฝึก</h2><ol>
+    <li>ฟังเสียงคลิกนำ 4 จังหวะ แล้วเริ่มตีที่เลข 1 ของห้องถัดไป</li>
+    <li id="tip"></li>
+    <li>ตีให้ครบ 4 ห้อง แล้วจึงลองเพิ่มความเร็ว</li>
+  </ol></section>
+</main>
+<script>
+"use strict";
+
+// Each string is one beat. Its characters mark evenly spaced hand motions within that beat.
+const patterns = [
+  { beats: ["D","D","D","D"], subdivisions: [], tip: "นับ 1–2–3–4 ให้สม่ำเสมอ ตีลงตรงทุกเลข แล้ววนจาก 4 กลับไป 1" },
+  { beats: ["D-","DU","DU","D-"], subdivisions: ["และ"], tip: "ตีลงตรงทุกเลข แล้วตีขึ้นตรง “และ” หลังเลข 2 กับ 3" },
+  { beats: ["D---","D-DU","DUD-","D-D-"], subdivisions: ["อี","และ","อะ"], tip: "ลองนับ “หนึ่ง–อี–และ–อะ” ก่อน แยกซ้อมกลุ่มตี 3 ครั้งที่จังหวะ 2 และ 3 แล้วค่อยต่อกัน" },
+  { beats: ["D-D-","D-DU","DUD-","D-DU"], subdivisions: ["อี","และ","อะ"], tip: "จังหวะ 1 ตีที่ “1–และ” แล้วใช้ “4–และ–อะ” ในจังหวะ 4 เหมือนจังหวะ 2" }
+];
+const symbols = { D:"↓", U:"↑", "-":"○" };
+const instructions = { D:"ตีลง", U:"ตีขึ้น", "-":"มือผ่าน" };
+const buttons = [...document.querySelectorAll("[data-pattern]")];
+const grid = document.querySelector("#grid");
+const status = document.querySelector("#status");
+const play = document.querySelector("#play");
+const tempo = document.querySelector("#tempo");
+const repeat = document.querySelector("#repeat");
+const click = document.querySelector("#click");
+const guide = document.querySelector("#guide");
+const error = document.querySelector("#error");
+const tip = document.querySelector("#tip");
+const pitches = [43, 47, 50, 55, 59, 67].map(note => 440 * 2 ** ((note - 69) / 12));
+const upstroke = pitches.slice(-3).reverse();
+let context;
+let session;
+let selected;
+let cells;
+
+function select(number) {
+  stop("พร้อมฝึก");
+  selected = patterns[number - 1];
+  buttons.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.pattern) === number)));
+  grid.style.setProperty("--division", selected.beats[0].length);
+  grid.innerHTML = selected.beats.map((beat, index) => {
+    const counts = [index + 1, ...selected.subdivisions];
+    const steps = [...beat].map((move, i) =>
+      `<div class="cell ${move === "-" ? "pass" : ""}" aria-label="${counts[i]} ${instructions[move]}"><span class="count">${counts[i]}</span><span class="stroke">${symbols[move]}</span></div>`
+    ).join("");
+    return `<div class="beat">${steps}</div>`;
+  }).join("");
+  cells = [...grid.querySelectorAll(".cell")];
+  tip.textContent = selected.tip;
+}
+function readHash() {
+  const number = Number(location.hash.slice(1));
+  select(number >= 1 && number <= 4 && Number.isInteger(number) ? number : 1);
+}
+buttons.forEach(button => button.addEventListener("click", () => {
+  history.replaceState(null, "", "#" + button.dataset.pattern);
+  readHash();
+}));
+window.addEventListener("hashchange", readHash);
+readHash();
+
+function tone(bus, at, hz, level, duration, type) {
+  const oscillator = context.createOscillator();
+  const envelope = context.createGain();
+  oscillator.type = type;
+  oscillator.frequency.value = hz;
+  envelope.gain.setValueAtTime(0.0001, at);
+  envelope.gain.exponentialRampToValueAtTime(level, at + 0.005);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+  oscillator.connect(envelope).connect(bus);
+  oscillator.start(at);
+  oscillator.stop(at + duration + 0.008);
+  oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+}
+function playStep(active, step, at) {
+  const slot = step % active.moves.length;
+  if (slot % active.division === 0 && (step < active.moves.length || click.checked)) {
+    tone(active.bus, at, slot === 0 ? 1250 : 790, 0.12, 0.07, "sine");
+  }
+  const move = active.moves[slot];
+  if (step < active.moves.length || !guide.checked || move === "-") return;
+  const notes = move === "D" ? pitches : upstroke;
+  const duration = Math.min(0.3, active.durations[slot] * active.stepTime);
+  notes.forEach((hz, index) => tone(active.bus, at + index * 0.007, hz, 0.044, duration, "triangle"));
+}
+function schedule(active) {
+  if (session !== active) return;
+  const now = context.currentTime;
+  active.next = Math.max(active.next, Math.ceil((now - 0.035 - active.start) / active.stepTime));
+  while (active.next < active.end && active.start + active.next * active.stepTime < now + 0.12) {
+    playStep(active, active.next, Math.max(now, active.start + active.next * active.stepTime));
+    active.next++;
+  }
+}
+function show(active) {
+  if (session !== active) return;
+  const step = Math.floor((context.currentTime - active.start) / active.stepTime);
+  if (step >= active.end) {
+    stop("ฝึกครบ 4 ห้องแล้ว");
+    return;
+  }
+  if (step >= 0 && step !== active.visible) {
+    const slot = step % active.moves.length;
+    const counting = step < active.moves.length;
+    const measure = Math.floor(step / active.moves.length);
+    const message = counting ? "นับนำ 1 ห้อง" : `ห้องที่ ${measure}${active.end === Infinity ? "" : " / 4"}`;
+    if (status.textContent !== message) status.textContent = message;
+    grid.classList.toggle("counting", counting);
+    cells.forEach((cell, index) => cell.classList.toggle("current", index === slot && (!counting || slot % active.division === 0)));
+    active.visible = step;
+  }
+  active.frame = requestAnimationFrame(() => show(active));
+}
+function stop(message) {
+  if (session) {
+    clearInterval(session.timer);
+    cancelAnimationFrame(session.frame);
+    session.bus.disconnect();
+    session = undefined;
+    cells.forEach(cell => cell.classList.remove("current"));
+    grid.classList.remove("counting");
+  }
+  play.textContent = "เริ่มฝึก";
+  tempo.disabled = false;
+  repeat.disabled = false;
+  status.textContent = message;
+}
+play.addEventListener("click", async () => {
+  if (session) {
+    stop("หยุดฝึก");
+    return;
+  }
+  play.disabled = true;
+  error.textContent = "";
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    context ||= new Audio();
+    await context.resume();
+    if (document.hidden) return;
+    const bus = context.createGain();
+    bus.gain.value = 0.85;
+    bus.connect(context.destination);
+    const moves = selected.beats.join("");
+    const durations = [...moves].map((_, index) => {
+      const next = [...moves].findIndex((move, position) => position > index && move !== "-");
+      return (next === -1 ? moves.length : next) - index;
+    });
+    const division = selected.beats[0].length;
+    const active = { bus, moves, durations, division, end: repeat.checked ? Infinity : moves.length * 5,
+      start: context.currentTime + 0.10, stepTime: 60 / Number(tempo.value) / division, next: 0, visible: -1 };
+    session = active;
+    tempo.disabled = true;
+    repeat.disabled = true;
+    play.textContent = "หยุดฝึก";
+    status.textContent = "นับนำ 1 ห้อง";
+    active.timer = setInterval(() => schedule(active), 25);
+    schedule(active);
+    show(active);
+  } catch {
+    stop("พร้อมฝึก");
+    error.textContent = "เริ่มเสียงไม่ได้ ลองตรวจการตั้งค่าเสียงแล้วกดเริ่มอีกครั้ง";
+  } finally {
+    play.disabled = false;
+  }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && session) stop("หยุดฝึก"); });
+window.addEventListener("pagehide", () => { if (session) stop("หยุดฝึก"); });
+</script>
+</body>
+</html>
