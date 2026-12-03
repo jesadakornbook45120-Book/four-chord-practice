@@ -58,10 +58,14 @@ const volumeValue = document.querySelector("#volume");
 function volumeGain() {
   return 0.021 * Number(volume.value);
 }
-volume.addEventListener("input", () => {
-  volumeValue.textContent = volume.value + "%";
+function syncVolume() {
+  const percent = volume.value + "%";
+  if (volumeValue.value === percent) return;
+  volumeValue.value = percent;
   if (session) session.bus.gain.setTargetAtTime(volumeGain(), context.currentTime, 0.025);
-});
+}
+volume.addEventListener("input", syncVolume);
+volume.addEventListener("change", syncVolume);
 const activeChord = document.querySelector("#active-chord");
 const nextChord = document.querySelector("#next-chord");
 const chordCells = Array.from(document.querySelector("#progression").children);
@@ -163,6 +167,7 @@ function schedule(active,index,at) {
 }
 function scheduleAhead(active) {
   if(session!==active) return;
+  syncVolume();
   const elapsed = Math.floor((context.currentTime-active.start)/active.stepTime);
   active.next = Math.max(active.next, elapsed);
   while(active.next<active.endStep && active.start+active.next*active.stepTime<context.currentTime+0.13) {
