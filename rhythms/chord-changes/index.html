@@ -13,6 +13,7 @@ header{border-top:3px solid var(--ink);padding:10px 0 16px}.brand{font-weight:70
 fieldset{border:0;padding:0;margin:0 0 15px;min-width:0}legend{font-weight:700;margin-bottom:6px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}button{border:1px solid #b7b8a3;background:var(--cream);color:var(--ink);font-weight:700}button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}:focus-visible{outline:3px solid #cb764a;outline-offset:3px}
 
+.practice-order{font-size:.92rem;margin:0 0 7px}.practice-order strong{color:var(--rust)}
 .stage-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
 .stage-choices button{font-size:clamp(.7rem,3vw,.95rem);padding-inline:2px}
 .chord-readout{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px}
@@ -43,6 +44,7 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
   </div></fieldset>
   <fieldset>
     <legend>เลือกขั้นฝึก</legend>
+    <p class="practice-order">เริ่มจากแพตเทิร์น 1 แล้วฝึก <strong>ห้องละ 1 คอร์ด → 2 คอร์ด → 3 คอร์ด</strong> ให้ครบ ก่อนทำแบบเดียวกันกับแพตเทิร์น 2, 3 และ 4 ตามลำดับ</p>
     <div class="choices stage-choices">
       <button type="button" data-stage="1">คอร์ดละ 1 ห้อง</button>
       <button type="button" data-stage="2">ห้องละ 2 คอร์ด</button>
