@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f2e6">
-<meta name="description" content="ฝึกเปลี่ยนคอร์ด G, C และ D ด้วยแพตเทิร์น 1–4 พร้อมตัวนับและเสียงกีตาร์ สำหรับหนังสือคอร์ดแรก เพลงแรก">
+<meta name="description" content="ฝึกเปลี่ยนคอร์ด G, Em, C และ D ด้วยแพตเทิร์น 1–4 พร้อมตัวนับและเสียงกีตาร์ สำหรับหนังสือคอร์ดแรก เพลงแรก">
 <title>ฝึกเปลี่ยนคอร์ด | คอร์ดแรก เพลงแรก</title>
 <style>
 :root{color-scheme:light;background:#f8f2e6;color:#233b2f;font:16px/1.5 "Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif;--ink:#233b2f;--cream:#fffaf0;--rust:#963e20;--gold:#ffdb9f}
@@ -34,7 +34,7 @@ button,select{font:inherit;border-radius:8px;min-height:44px;cursor:pointer}butt
 </head>
 <body>
 <main>
-  <header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>ฝึกเปลี่ยนคอร์ด</h1><p>เลือกแพตเทิร์น แล้วซ้อมเปลี่ยนคอร์ดให้ทันเลขที่กำหนด</p></header>
+  <header><div class="brand">คอร์ดแรก เพลงแรก</div><h1>ฝึกเปลี่ยนคอร์ด</h1><p>ซ้อมวน G → Em → C → D ให้ทันจังหวะเปลี่ยนคอร์ด</p></header>
   <fieldset><legend>เลือกแพตเทิร์น</legend><div class="choices" id="choices">
     <button type="button" data-pattern="1" aria-label="แพตเทิร์น 1">1</button>
     <button type="button" data-pattern="2" aria-label="แพตเทิร์น 2">2</button>
@@ -88,9 +88,18 @@ const patterns = [
   { beats: ["D-D-","D-DU","DUD-","D-DU"], subdivisions: ["อี","และ","อะ"], tip: "จังหวะ 1 ตีที่ “1–และ” แล้วใช้ “4–และ–อะ” ในจังหวะ 4 เหมือนจังหวะ 2" }
 ];
 const exercises = [
-  { chords: ["G","G","G","G", "C","C","C","C", "D","D","D","D"], tip: "เล่น G, C และ D อย่างละ 1 ห้อง เปลี่ยนคอร์ดตรงเลข 1 ของห้องใหม่" },
-  { chords: ["G","G","C","C"], tip: "เล่น G ที่จังหวะ 1–2 เปลี่ยนเป็น C ตรงเลข 3 แล้วกลับ G ตรงเลข 1" },
-  { chords: ["G","G","C","D"], tip: "ค้าง G ที่จังหวะ 1–2 แล้วเปลี่ยน C ตรงเลข 3 และ D ตรงเลข 4 ก่อนกลับ G ตรงเลข 1" }
+  {
+    chords: ["G","G","G","G", "Em","Em","Em","Em", "C","C","C","C", "D","D","D","D"],
+    tip: "เล่น G → Em → C → D คอร์ดละ 1 ห้อง เปลี่ยนทุกครั้งที่เลข 1"
+  },
+  {
+    chords: ["G","G","Em","Em", "C","C","D","D"],
+    tip: "ห้องแรก G → Em ห้องถัดไป C → D เปลี่ยนคอร์ดตรงเลข 1 และ 3"
+  },
+  {
+    chords: ["G","G","Em","C", "D","D","G","Em", "C","C","D","G", "Em","Em","C","D"],
+    tip: "เริ่มห้องแรกด้วย G ที่จังหวะ 1–2, Em ที่เลข 3 และ C ที่เลข 4 ห้องถัดไปเริ่ม D แล้วเดินต่อในลำดับเดิม"
+  }
 ];
 const symbols = { D:"↓", U:"↑", "-":"○" };
 const instructions = { D:"ตีลง", U:"ตีขึ้น", "-":"มือผ่าน" };
@@ -113,6 +122,7 @@ const error = document.querySelector("#error");
 const tip = document.querySelector("#tip");
 const voicings = {
   G: [43,47,50,55,59,67],
+  Em: [40,47,52,55,59,64],
   C: [48,52,55,60,64],
   D: [50,57,62,66]
 };
